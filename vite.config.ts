@@ -5,6 +5,8 @@ import { defineConfig } from 'vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import babel from '@rolldown/plugin-babel'
 import dts from 'vite-plugin-dts';
+import tailwindcss from '@tailwindcss/vite';
+import path from "path"
  
 const __dirname = dirname(fileURLToPath(import.meta.url));
 // Every src/components/<name>/index.tsx becomes its own entry so consumers
@@ -27,6 +29,7 @@ const external = [/^react($|\/)/, /^react-dom($|\/)/, /^next($|\/)/, /^@prudenti
  
 export default defineConfig({
   plugins: [
+    tailwindcss(),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     dts({
@@ -187,6 +190,11 @@ if (typeof document !== 'undefined') {
       },
     },
   ],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
   css: {
     modules: {
       generateScopedName: 'evo_[local]_[hash:base64:5]',
