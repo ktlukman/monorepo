@@ -7,7 +7,6 @@ import babel from '@rolldown/plugin-babel'
 import dts from 'vite-plugin-dts';
  
 const __dirname = dirname(fileURLToPath(import.meta.url));
- 
 // Every src/components/<name>/index.tsx becomes its own entry so consumers
 // can import a single component: @prudential/evolution-next/components/<name>
 function getComponentEntries(dir: string): Record<string, string> {
